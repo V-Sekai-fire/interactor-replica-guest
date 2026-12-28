@@ -38,7 +38,7 @@ func _init() -> void:
 		_end("RESULT: ERROR usage: -- <mujoco.elf> [--sends=N] [--control=altered|split|badstate]", 2)
 		return
 	var script: Object = ClassDB.instantiate("SafeGDScript")
-	script.set_source_code(FileAccess.get_file_as_string("res://replica.sgd"))
+	script.set_source_code(FileAccess.get_file_as_string("res://guest/replica.sgd"))
 	if script.get_compile_error() != "":
 		_end("RESULT: ERROR compile: " + script.get_compile_error(), 2)
 		return

@@ -8,7 +8,7 @@ It keeps an object that several members touch in one agreed state while at most 
 
 ## What is here
 
-- `replica.sgd`: the agreement on inputs and digests, and the transfer of state to a replica that differs.
+- `guest/replica.sgd`: the agreement on inputs and digests, and the transfer of state to a replica that differs.
 - `tests/replica_gate.gd`: four replicas of a MuJoCo guest for a stated number of sends, with three planted faults.
 - `docs/replica.md`: the rule, the calls and the controls.
 
