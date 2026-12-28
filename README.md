@@ -2,11 +2,19 @@
 
 A shared object as four replicas of one deterministic guest: an input is applied when three of four reports agree, and a state is valid when the digests agree.
 
+## What it is for
+
+It keeps an object that several members touch in one agreed state while at most one of its four replicas is wrong.
+
 ## What is here
 
-- `replica.sgd`: the agreement on inputs and digests, and the transfer of state to a replica that differs.
+- `guest/replica.sgd`: the agreement on inputs and digests, and the transfer of state to a replica that differs.
 - `tests/replica_gate.gd`: four replicas of a MuJoCo guest for a stated number of sends, with three planted faults.
 - `docs/replica.md`: the rule, the calls and the controls.
+
+## Build and run
+
+There is nothing to build ahead: the sandbox compiles the script when it loads it. Run the gate with a double-precision editor that has the sandbox built in:
 
     godot --headless --path . -s tests/replica_gate.gd -- <mujoco.double.elf> [--sends=N] [--control=altered|split|badstate]
 
@@ -32,6 +40,10 @@ Guests are SafeGDScript and gates are GDScript run on a double-precision editor 
 built in. A gate prints a `RESULT:` line and has controls that must fail. Comments are at most 3%
 of a file's lines, which `tools/comment_density.exs` of `interactor-presence-gates` checks, and
 the explanation is in the documentation.
+
+## Status
+
+The gates are run by hand. The hosted check covers file hygiene only.
 
 ## Licence
 
